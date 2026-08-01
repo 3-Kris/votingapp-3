@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗳️ <span id="electionTitle">My VOTE</span></h1>
+            <p>Cast your vote for your favorite candidate</p>
+        </header>
+
+        <main>
+            <div class="register-toggle">
+                <button id="toggleRegisterBtn" class="btn btn-register">📝 Register Participant</button>
+            </div>
+
+            <div class="add-candidate" id="registerForm" style="display:none">
+                <h3 class="form-title">➕ Add Participant</h3>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="candidateName">Full Name *</label>
+                        <input type="text" id="candidateName" placeholder="Enter participant name..." maxlength="50">
+                    </div>
+                    <div class="form-field">
+                        <label for="nationalId">National ID *</label>
+                        <input type="text" id="nationalId" placeholder="National ID..." maxlength="30">
+                    </div>
+                    <div class="form-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select gender...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="candidateAddress">Address</label>
+                        <input type="text" id="candidateAddress" placeholder="Street address..." maxlength="100">
+                    </div>
+                    <div class="form-field">
+                        <label for="candidateCity">City</label>
+                        <input type="text" id="candidateCity" placeholder="City..." maxlength="50">
+                    </div>
+                    <div class="form-field">
+                        <label for="candidatePhone">Phone</label>
+                        <input type="tel" id="candidatePhone" placeholder="Phone number..." maxlength="20">
+                    </div>
+                    <div class="form-field">
+                        <label for="candidateEmail">Email</label>
+                        <input type="email" id="candidateEmail" placeholder="Email address..." maxlength="80">
+                    </div>
+                </div>
+                <div class="image-input-group">
+                    <input type="text" id="candidateImageUrl" placeholder="Paste image URL (optional)..." maxlength="500">
+                    <label class="btn btn-upload" for="candidateImageUpload">📁 Upload</label>
+                    <input type="file" id="candidateImageUpload" accept="image/*" style="display:none">
+                </div>
+                <button id="addCandidateBtn" class="btn btn-add">+ Add Participant</button>
+            </div>
+            <div id="imagePreview" class="image-preview" style="display:block">
+                <img id="previewImg" src="" alt="Preview">
+                <button id="clearPreviewBtn" class="btn-clear-preview">✕</button>
+            </div>
+
+            <div id="candidatesList" class="candidates-list">
+                <!-- Candidates will be dynamically rendered here -->
+            </div>
+
+            <div class="actions">
+                <button id="resetBtn" class="btn btn-reset">🔄 Reset All Votes</button>
+            </div>
+
+            <div id="totalVotes" class="total-votes">
+                Total Votes: <span id="totalCount">0</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

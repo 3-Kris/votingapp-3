@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <button id="addElectionBtn" class="btn btn-add-election" title="Add a new election">➕ Add Election</button>
+
+        <header class="dashboard-header">
+            <h1>🗳️ Election Dashboard</h1>
+            <p>Select an election below to start voting</p>
+        </header>
+
+        <main>
+            <div id="electionsGrid" class="elections-grid">
+                <!-- Elections will be rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Election Modal -->
+    <div id="electionModal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <h3>➕ Add New Election</h3>
+            <div class="form-field">
+                <label for="electionName">Election Name *</label>
+                <input type="text" id="electionName" placeholder="e.g. Student Council 2025" maxlength="80">
+            </div>
+            <div class="form-field">
+                <label for="electionDescription">Description</label>
+                <input type="text" id="electionDescription" placeholder="Short description..." maxlength="150">
+            </div>
+            <div class="form-field">
+                <label for="electionDate">End Date</label>
+                <input type="date" id="electionDate">
+            </div>
+            <div class="modal-actions">
+                <button id="cancelElectionBtn" class="btn btn-cancel">Cancel</button>
+                <button id="saveElectionBtn" class="btn btn-add">Save Election</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const electionsGrid = document.getElementById('electionsGrid');
+        const addElectionBtn = document.getElementById('addElectionBtn');
+        const electionModal = document.getElementById('electionModal');
+        const cancelElectionBtn = document.getElementById('cancelElectionBtn');
+        const saveElectionBtn = document.getElementById('saveElectionBtn');
+        const electionNameInput = document.getElementById('electionName');
+        const electionDescriptionInput = document.getElementById('electionDescription');
+        const electionDateInput = document.getElementById('electionDate');
+
+        const STORAGE_KEY = 'votingAppElections';
+
+        function getElections() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    // fall through to defaults
+                }
+            }
+            const defaults = [
+                { id: 1, name: 'Student Council President', description: 'Choose the next student council president.', endDate: '2025-12-31' },
+                { id: 2, name: 'Class Representative', description: 'Pick the class representative for this year.', endDate: '2025-11-30' },
+                { id: 3, name: 'Club Chairperson', description: 'Select the chairperson for the debate club.', endDate: '2025-10-31' }
+            ];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+            return defaults;
+        }
+
+        function saveElections(elections) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(elections));
+        }
+
+        function render() {
+            const elections = getElections();
+            if (elections.length === 0) {
+                electionsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <span>🗳️</span>
+                        No elections yet. Click "Add Election" to create one.
+                    </div>
+                `;
+                return;
+            }
+
+            electionsGrid.innerHTML = elections.map(election => `
+                <div class="election-card" data-id="${election.id}" onclick="openElection(${election.id})">
+                    <div class="election-card-header">
+                        <h3>${escapeHtml(election.name)}</h3>
+                        <span class="election-status">● Active</span>
+                    </div>
+                    <p class="election-desc">${escapeHtml(election.description || 'No description provided.')}</p>
+                    <div class="election-footer">
+                        <span class="election-date">${election.endDate ? 'Ends: ' + election.endDate : 'No end date'}</span>
+                        <button class="btn btn-vote">🗳️ Vote</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function openElection(id) {
+            const elections = getElections();
+            const election = elections.find(e => e.id === id);
+            if (election) {
+                localStorage.setItem('selectedElection', JSON.stringify(election));
+                window.location.href = 'index 2.html';
+            }
+        }
+
+        function openModal() {
+            electionModal.style.display = 'flex';
+            electionNameInput.focus();
+        }
+
+        function closeModal() {
+            electionModal.style.display = 'none';
+            electionNameInput.value = '';
+            electionDescriptionInput.value = '';
+            electionDateInput.value = '';
+        }
+
+        function saveElection() {
+            const name = electionNameInput.value.trim();
+            if (!name) {
+                alert('Please enter an election name.');
+                return;
+            }
+
+            const elections = getElections();
+            const newId = elections.length > 0 ? Math.max(...elections.map(e => e.id)) + 1 : 1;
+            elections.push({
+                id: newId,
+                name: name,
+                description: electionDescriptionInput.value.trim(),
+                endDate: electionDateInput.value
+            });
+            saveElections(elections);
+            closeModal();
+            render();
+        }
+
+        addElectionBtn.addEventListener('click', openModal);
+        cancelElectionBtn.addEventListener('click', closeModal);
+        saveElectionBtn.addEventListener('click', saveElection);
+
+        electionModal.addEventListener('click', (e) => {
+            if (e.target === electionModal) closeModal();
+        });
+
+        electionNameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') saveElection();
+        });
+
+        render();
+    </script>
+</body>
+</html>
+

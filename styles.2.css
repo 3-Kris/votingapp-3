@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgba(28, 44, 93, 0.92) 0%, rgba(98, 63, 143, 0.92) 100%), url('1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    width: 100%;
+    max-width: 720px;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #243b53;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #627d98;
+    font-size: 0.95rem;
+}
+
+.add-debater {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.add-debater input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 2px solid #d9e2ec;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.add-debater input:focus {
+    border-color: #5b6cff;
+}
+
+.btn {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-add {
+    background: #5b6cff;
+    color: white;
+}
+
+.btn-add:hover {
+    box-shadow: 0 6px 18px rgba(91, 108, 255, 0.2);
+}
+
+.btn-score {
+    background: #2f855a;
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-score-secondary {
+    background: #f0f4f8;
+    color: #2d3748;
+}
+
+.btn-delete {
+    background: #e53e3e;
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-reset {
+    background: #f6ad55;
+    color: #2d3748;
+    width: 100%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.stat-card strong {
+    font-size: 1.4rem;
+    color: #243b53;
+}
+
+.debaters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.debater-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.debater-card.winner {
+    border-color: #f6ad55;
+    background: linear-gradient(135deg, #fff8e1 0%, #fffaf0 100%);
+}
+
+.debater-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.debater-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #243b53;
+}
+
+.debater-team {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.debater-score {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #4c51bf;
+}
+
+.score-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.actions {
+    margin-top: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #94a3b8;
+    padding: 24px 16px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.empty-state span {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .add-debater {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .debater-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Voting App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container welcome-container">
+        <header>
+            <h1>🗳️ Welcome!</h1>
+            <p>You are about to cast your vote.</p>
+        </header>
+
+        <main>
+            <div class="welcome-card">
+                <span class="welcome-icon">👋</span>
+                <h2>Hello, Voter!</h2>
+                <p>
+                    Thank you for participating in this voting process.
+                    You will be able to choose your favorite participant.
+                    Please remember that <strong>each person may vote only once</strong>.
+                </p>
+                <button id="nextBtn" class="btn btn-add btn-next">Next ➡️</button>
+            </div>
+        </main>
+
+        <footer>
+            <p class="footer-note">Click "Next" to continue to the voting page.</p>
+        </footer>
+    </div>
+
+    <script>
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.addEventListener('click', () => {
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
+
